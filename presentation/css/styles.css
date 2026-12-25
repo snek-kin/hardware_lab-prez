@@ -1,0 +1,57 @@
+/* HARDWARE LAB. Слайд 1920 x 1080 вписывается в окно, 3D-сцена занимает весь экран позади */
+@font-face{font-family:"Lab Plate Title";src:url(../assets/fonts/LabPlate-Title.ttf)}
+@font-face{font-family:"Lab Plate Head";src:url(../assets/fonts/LabPlate-Head.ttf)}
+@font-face{font-family:"Lab Text";font-weight:400;src:url(../assets/fonts/LabText-420.ttf)}
+@font-face{font-family:"Lab Text";font-weight:600;src:url(../assets/fonts/LabText-620.ttf)}
+@font-face{font-family:"Lab Text Regular";src:url(../assets/fonts/LabText-420.ttf)}
+@font-face{font-family:"Lab Text SemiBold";src:url(../assets/fonts/LabText-620.ttf)}
+:root{--bg:#07090c;--ink:#edf3f7;--mut:#c0cdd6;--dim:#93a4b0;--line:#33414b;--blue:#5a9dff;--teal:#2fd9c6;--amber:#ffa648}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font:400 28px/1.36 "Lab Text",sans-serif}
+#gl,#still{position:fixed;inset:0;width:100%;height:100%;display:block}
+#gl{touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
+#still{display:none}#still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}#still img.on{opacity:1}
+.flat #gl{display:none}.flat #still{display:block}
+#view{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
+#wires{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;z-index:2}
+#wires polyline{fill:none;stroke:#8ea3b0;stroke-width:1.6}#wires circle{fill:var(--teal)}#wires .bad{stroke:var(--amber)}#wires circle.bad{fill:var(--amber);stroke:none}
+.s{position:absolute;inset:0;visibility:hidden;z-index:3}
+.s a{color:inherit;text-decoration-color:#5b6d79;text-underline-offset:4px;pointer-events:auto}
+h1{font:400 64px/1.04 "Lab Plate Title",sans-serif;letter-spacing:.005em}
+h2{font:400 33px/1.24 "Lab Plate Head",sans-serif;color:var(--teal);margin-top:22px}
+.col{position:absolute;left:96px;top:120px;width:660px}
+.col.right{left:1116px;width:708px}#s5 h1,.nb{white-space:nowrap}.col.top{top:64px;width:1700px}.col.narrow{width:500px}
+.col p{margin-top:22px;color:var(--mut)}.col p.lead{font-size:33px;line-height:1.32;color:var(--ink)}
+.hero{top:236px;width:900px}.hero h1{font-size:124px;line-height:.98}
+.hero .sub,.end .sub{font:400 38px/1.3 "Lab Plate Head",sans-serif;color:var(--teal);margin-top:40px}
+.who{font-size:30px;color:var(--mut);display:flex;gap:22px;align-items:center;margin-top:76px!important}.who b{font-weight:600;color:var(--ink)}
+.key{list-style:none;margin-top:34px;display:flex;flex-direction:column;gap:12px;color:var(--ink)}.key li{display:flex;align-items:center;gap:18px}.key i{width:56px;height:5px;border-radius:3px}.c-blue{background:var(--blue)}.c-teal{background:var(--teal)}
+.tag{position:absolute;transform:translate(-50%,0);font-weight:600;font-size:26px;white-space:nowrap}
+.lb,.tag,.note,.src,.pc,.half,.url,.end,.hero{text-shadow:0 0 16px rgba(5,7,9,.95),0 0 5px rgba(5,7,9,.9)}.lb{position:absolute}.lb b{display:block;font:400 31px/1.2 "Lab Plate Head",sans-serif}.lb span{display:block;margin-top:7px;font-size:25px;line-height:1.3;color:var(--mut)}.lb.ok b{color:var(--teal)}.bad-t{color:var(--amber)}
+.bad{list-style:none;margin-top:34px;display:grid;gap:22px}.bad b{display:block;font-weight:600;font-size:31px}.bad span{color:var(--mut);font-size:26px}
+.note{position:absolute;left:96px;bottom:112px;width:1728px;font-size:27px;color:var(--ink)}
+.src{position:absolute;left:96px;bottom:36px;font-size:20px;color:var(--dim);max-width:1240px}
+dl{margin-top:34px;display:grid;gap:24px}dt{font:400 27px/1.2 "Lab Plate Head",sans-serif;color:var(--ink)}dd{margin-top:5px;color:var(--mut)}
+.ui{gap:20px}.ui dd{font-size:26px}
+ol{list-style:none;counter-reset:n;margin-top:36px;display:grid;gap:20px}ol li{counter-increment:n;position:relative;padding-left:64px;color:var(--mut);transition:color .35s}ol li:before{content:counter(n);position:absolute;left:0;top:-3px;font:400 34px/1.2 "Lab Plate Title",sans-serif;color:#52636f;transition:color .35s}ol li.on{color:var(--ink)}ol li.on:before{color:var(--teal)}
+.rules{gap:26px}.rules li{font-size:29px}
+.line5{position:absolute;left:0;top:772px;width:1920px;height:190px}.line5{counter-reset:p}.pc{position:absolute;width:250px;counter-increment:p}.pc b:before{content:counter(p) "  ";color:var(--teal);white-space:pre}.pc b{display:block;font:400 27px/1.18 "Lab Plate Head",sans-serif}.pc span{display:block;margin-top:9px;font-size:24px;line-height:1.3;color:var(--mut)}
+.url{position:absolute;left:96px;top:206px;font-size:29px;color:var(--ink)}
+.half{position:absolute;top:196px;width:450px}.half.lt{left:96px}.half.dk{left:1420px;width:404px}.half h2{margin:0}.half ul,.sum{list-style:none;margin-top:26px;display:grid;gap:22px}.half li{font-size:27px;line-height:1.32;color:var(--ink);padding-top:20px;border-top:1px solid #3a4a55}.half.dk h2{color:#c6d2da}.half.dk li{color:var(--mut)}
+.sum{gap:26px;margin-top:38px}.sum li{font-size:32px;line-height:1.32;padding-left:30px;position:relative}.sum li:before{content:"";position:absolute;left:0;top:15px;width:12px;height:12px;background:var(--teal);border-radius:2px}
+.end{position:absolute;left:96px;top:112px;width:1300px}.end h1{font-size:108px}.end .who{margin-top:44px!important}.end .who i{width:2px;height:30px;background:#5b6d79}
+#s7:before{content:"";position:absolute;left:-600px;top:-300px;width:1160px;height:1700px;background:linear-gradient(90deg,rgba(7,9,12,.9) 70%,rgba(7,9,12,0));z-index:-1}
+#s2:before,#s5:before,#s6:before,#s10:before,#s1:before{content:"";position:absolute;left:-600px;top:-300px;width:1500px;height:1700px;background:linear-gradient(90deg,rgba(7,9,12,.88) 45%,rgba(7,9,12,0));z-index:-1}
+#s3:before,#s11:before{content:"";position:absolute;right:-600px;top:-300px;width:1570px;height:1700px;background:linear-gradient(270deg,rgba(7,9,12,.94) 74%,rgba(7,9,12,.55) 88%,rgba(7,9,12,0));z-index:-1}
+#s9:after{content:"";position:absolute;left:-600px;top:-300px;width:1220px;height:1700px;background:linear-gradient(90deg,rgba(7,9,12,.62) 80%,rgba(7,9,12,0));z-index:-1}
+#s4:before,#s8:before,#s9:before,#s12:before{content:"";position:absolute;left:-600px;right:-600px;top:-300px;height:640px;background:linear-gradient(180deg,rgba(7,9,12,.9) 50%,rgba(7,9,12,0));z-index:-1}
+#nav{position:fixed;right:28px;bottom:22px;display:flex;align-items:center;gap:12px;z-index:9;transition:opacity .4s}.quiet #nav{opacity:.16}#nav:hover,#nav:focus-within{opacity:1!important}
+#nav button{width:44px;height:44px;border:1px solid #394852;border-radius:8px;background:rgba(12,16,20,.72);color:var(--ink);cursor:pointer}#nav button:hover{border-color:var(--teal);color:var(--teal)}#nav button:focus-visible,#rail b:focus-visible{outline:2px solid var(--teal);outline-offset:2px}#nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+#rail{position:relative;width:300px;height:44px;display:flex}#rail:before{content:"";position:absolute;left:12px;right:12px;top:29px;height:2px;background:#46565f}#rail b{flex:1;position:relative;cursor:pointer}#rail b:after{content:"";position:absolute;left:50%;top:19px;width:1px;height:10px;background:#73858f}#car{position:absolute;left:0;top:23px;width:22px;height:13px;margin-left:-11px;border-radius:3px;background:var(--teal);z-index:1}
+#num{font:400 18px "Lab Plate Head",sans-serif;color:var(--mut);min-width:62px;text-align:center}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:20;transition:opacity .8s}#load.off{opacity:0;pointer-events:none}#load p{font:400 34px "Lab Plate Title",sans-serif;text-align:center}#load span{display:block;width:340px;height:2px;margin-top:22px;background:#26313a}#load i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+@media(max-width:760px){#rail{width:150px}#num{display:none}}
+@page{size:1920px 1080px;margin:0}
+.print,.print body{overflow:visible;height:auto;background:var(--bg)}.print #gl,.print #still,.print #view,.print #nav,.print #load{display:none!important}
+.page{position:relative;width:1920px;height:1080px;overflow:hidden;break-after:page}.page:last-child{break-after:auto}.page>img{position:absolute;inset:0;width:1920px;height:1080px}.page .s{visibility:visible!important}.page>svg{position:absolute;inset:0;width:1920px;height:1080px;z-index:2}.page>svg polyline{fill:none;stroke:#8ea3b0;stroke-width:1.6}.page>svg circle{fill:var(--teal)}.page>svg .bad{stroke:var(--amber)}.page>svg circle.bad{fill:var(--amber);stroke:none}

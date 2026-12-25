@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HARDWARE LAB. Intel Driver & Support Assistant</title>
+<meta name="author" content="Ерешеев Алинур, ПИ-2-26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090c'/%3E%3Cpath d='M12 5v4M20 5v4M12 23v4M20 23v4M5 12h4M5 20h4M23 12h4M23 20h4M9 9h14v14H9z' fill='none' stroke='%232fd9c6' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="still" aria-hidden="true"></div>
+<div id="view"><main id="stage">
+<svg id="wires" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+
+<section class="s" id="s1"><div class="col hero"><h1 class="t">HARDWARE<br>LAB</h1><p class="sub r">Understanding Drivers.<br>Exploring Intel DSA.</p><p class="who r"><b>Ерешеев Алинур</b><span>ПИ-2-26</span></p></div></section>
+
+<section class="s" id="s2"><div class="col"><h1 class="t">THE INVISIBLE<br>CONNECTION</h1><h2 class="r">Что такое драйвер?</h2><p class="r lead">Программа-посредник. Она помогает операционной системе и устройству понимать друг друга.</p><p class="r">Microsoft сравнивает драйвер с переводчиком: система отдаёт команду, драйвер передаёт её на языке устройства.</p><ul class="key r"><li><i class="c-blue"></i>Команда системы</li><li><i class="c-teal"></i>Язык устройства</li></ul></div>
+<div class="tag" data-at="d0">Видеокарта</div><div class="tag" data-at="d1">Процессор</div><div class="tag" data-at="d2">Накопитель SSD</div><div class="tag" data-at="d3">Wi-Fi</div>
+<p class="src">Источник: <a href="https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/10/understanding-driver-updates">Microsoft, KB 5070538</a>. Мелкие детали увеличены</p></section>
+
+<section class="s" id="s3"><div class="col right"><h1 class="t">WHEN<br>COMMUNICATION<br>FAILS</h1><h2 class="r">Если драйвера нет, он устарел или повреждён</h2><ul class="bad"><li class="r"><b>Устройство не работает</b><span>Windows видит его, но управлять не может</span></li><li class="r"><b>Часть функций недоступна</b><span>например, нужное разрешение экрана</span></li><li class="r"><b>Производительность ниже</b><span>видеокарта работает не в полную силу</span></li><li class="r"><b>Ошибки и нестабильность</b><span>сбои, зависания, синий экран</span></li></ul></div>
+<div class="lb" data-at="cut" style="left:96px;top:470px;width:286px"><b class="bad-t">Связь потеряна</b><span>Диспетчер устройств: код 28 (нет драйвера) или 39 (драйвер повреждён)</span></div>
+<div class="lb ok" data-at="fix" style="left:96px;top:740px;width:270px"><b>Связь восстановлена</b><span>после установки подходящего драйвера</span></div>
+<p class="src">Источник: <a href="https://support.microsoft.com/en-us/windows/hardware/drivers/error-codes-in-device-manager-in-windows">Microsoft, коды ошибок Диспетчера устройств</a></p></section>
+
+<section class="s" id="s4"><div class="col top"><h1 class="t">INSIDE THE MACHINE</h1><h2 class="r">Каким деталям нужны драйверы?</h2></div>
+<div class="lb" data-at="cpu" style="left:96px;top:300px;width:372px"><b>Процессор</b><span>им управляет сама Windows, а встроенной графике нужен свой драйвер</span></div>
+<div class="lb" data-at="wifi" style="left:96px;top:520px;width:380px"><b>Wi-Fi и сеть</b><span>драйвер от производителя адаптера</span></div>
+<div class="lb" data-at="audio" style="left:96px;top:710px;width:380px"><b>Звук</b><span>драйвер от производителя звукового чипа</span></div>
+<div class="lb rt" data-at="ram" style="left:1430px;top:480px;width:394px"><b>Оперативная память</b><span>отдельный драйвер обычно не&nbsp;нужен</span></div>
+<div class="lb rt" data-at="ssd" style="left:1430px;top:680px;width:394px"><b>Накопитель SSD</b><span>для NVMe драйвер уже есть в Windows</span></div>
+<div class="lb rt" data-at="gpu" style="left:1430px;top:250px;width:394px"><b>Видеокарта</b><span>драйвер выпускает разработчик графического чипа</span></div>
+<p class="note r">Не каждой детали нужен драйвер от Intel. Всё зависит от устройства, его производителя и версии Windows.</p>
+<p class="src">Источники: <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/what-is-a-driver-">Microsoft, What is a driver?</a>, <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/nvme-features-supported-by-stornvme">StorNVMe</a></p></section>
+
+<section class="s" id="s5"><div class="col"><h1 class="t">MEET INTEL DSA</h1><h2 class="r">Intel Driver &amp; Support Assistant</h2><dl><div class="r"><dt>Что это</dt><dd>Бесплатная программа для Windows&nbsp;7, 8, 10 и&nbsp;11</dd></div><div class="r"><dt>Кто сделал</dt><dd>Компания Intel</dd></div><div class="r"><dt>Какую задачу решает</dt><dd>Находит обновления драйверов и программ Intel, показывает сведения о компьютере</dd></div><div class="r"><dt>Кому полезна</dt><dd>Тем, у кого стоят устройства Intel: графика, <span class="nb">Wi-Fi</span>, Bluetooth</dd></div></dl></div>
+<div class="lb rt" data-at="page" style="left:1500px;top:96px;width:340px"><b>Открывается в&nbsp;браузере</b><span>на экране настоящая страница программы на intel.com</span></div>
+<p class="src">Источник: <a href="https://www.intel.com/content/www/us/en/support/articles/000023000/software/software-applications.html">Intel, статья 000023000</a></p></section>
+
+<section class="s" id="s6"><div class="col"><h1 class="t">HOW IT WORKS</h1><h2 class="r">Как работает Intel DSA</h2><ol class="steps"><li>Вы открываете официальный сайт Intel</li><li>Скачиваете и устанавливаете Intel DSA</li><li>Запускаете проверку оборудования</li><li>Программа находит поддерживаемые устройства Intel</li><li>Показывает обновления, если они есть</li><li>Вы выбираете нужное, скачиваете и устанавливаете</li></ol></div>
+<div class="lb rt" data-at="igpu" style="left:1500px;top:210px;width:324px"><b>Графика Intel</b><span>встроена в процессор</span></div>
+<div class="lb rt" data-at="swifi" style="left:1548px;top:878px;width:290px"><b>Wi-Fi и Bluetooth</b><span>модуль Intel</span></div>
+<p class="src">Луч показан условно: настоящая проверка программная. Источник: <a href="https://www.intel.com/content/www/us/en/support/articles/000056649/software/software-applications.html">Intel, статья 000056649</a></p></section>
+
+<section class="s" id="s7"><div class="col narrow"><h1 class="t">INSIDE THE<br>INTERFACE</h1><h2 class="r">Где что находится</h2><dl class="ui"><div class="r"><dt>Available Updates</dt><dd>доступные обновления</dd></div><div class="r"><dt>Devices and Drivers</dt><dd>устройства и их драйверы</dd></div><div class="r"><dt>This PC</dt><dd>сведения о Windows и BIOS</dd></div><div class="r"><dt>Intel Software</dt><dd>программы Intel, если есть</dd></div><div class="r"><dt>Messages</dt><dd>важные уведомления</dd></div></dl></div>
+<div class="lb up" data-at="u1" style="left:800px;top:70px;width:330px"><b>Сколько найдено</b></div><div class="lb up" data-at="u2" style="left:1450px;top:70px;width:330px"><b>Скачать всё сразу</b></div><div class="lb up" data-at="u3" style="left:720px;top:900px;width:420px"><b>Версия, дата и размер</b></div><div class="lb up" data-at="u4" style="left:1190px;top:900px;width:460px"><b>Скрыть это обновление</b></div>
+<p class="src">Снимок из <a href="https://www.intel.com/content/www/us/en/support/articles/000056698/software/software-applications.html">справки Intel, статья 000056698</a>, 2022 год; стрелки нарисовала Intel. Сейчас вид может отличаться</p></section>
+
+<section class="s" id="s8"><div class="col top"><h1 class="t">FROM DOWNLOAD TO INSTALLATION</h1><h2 class="r">Как скачать и установить Intel DSA</h2></div>
+<div class="line5"><div class="pc"><b>Сайт Intel</b><span>Откройте официальную страницу программы</span></div><div class="pc"><b>Download now</b><span>Скачайте установщик</span></div><div class="pc"><b>Install</b><span>Запустите файл и примите лицензию</span></div><div class="pc"><b>Launch</b><span>Откроется браузер, у часов появится значок</span></div><div class="pc"><b>Check for new drivers</b><span>Нажмите на значок и начните проверку</span></div></div>
+<p class="url r"><a href="https://www.intel.com/content/www/us/en/support/detect.html">intel.com/content/www/us/en/support/detect.html</a></p>
+<p class="src">По данным Intel, установка, загрузка и проверка обычно занимают 3–6 минут. <a href="https://www.intel.com/content/www/us/en/support/articles/000056649/software/software-applications.html">Статья 000056649</a></p></section>
+
+<section class="s" id="s9"><div class="col top"><h1 class="t">ADVANTAGES &amp; LIMITATIONS</h1></div>
+<div class="half lt"><h2 class="r">Преимущества</h2><ul><li class="r">Официальный и бесплатный инструмент Intel</li><li class="r">Сам находит поддерживаемые устройства Intel</li><li class="r">Собирает обновления в один список</li><li class="r">Не нужно искать каждый драйвер вручную</li></ul></div>
+<div class="half dk"><h2 class="r">Ограничения</h2><ul><li class="r">Обновляет не все драйверы компьютера</li><li class="r">Не предлагает драйверы чипсета и почти все BIOS</li><li class="r">Результат зависит от оборудования и совместимости</li><li class="r">Устройствам других марок нужны их сайты и программы</li></ul></div>
+<p class="note r">Граница света — граница возможностей программы. Для ноутбуков Intel советует сначала сайт производителя.</p>
+<p class="src">Источники: <a href="https://www.intel.com/content/www/us/en/support/articles/000032252/software/software-applications.html">Intel, статьи 000032252</a> и <a href="https://www.intel.com/content/www/us/en/support/articles/000093522/software/software-applications.html">000093522</a></p></section>
+
+<section class="s" id="s10"><div class="col"><h1 class="t">SAFETY FIRST</h1><h2 class="r">Пять правил замыкают контур</h2><ol class="rules"><li>Скачивайте программу только с intel.com</li><li>Проверяйте совместимость с вашим устройством</li><li>Не ставьте драйверы с сомнительных сайтов</li><li>Не прерывайте установку</li><li>Перед крупным обновлением создайте точку восстановления</li></ol></div>
+<p class="src">Точка восстановления возвращает драйверы и настройки, личные файлы не трогает. Источник: <a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/system-restore">Microsoft, System Restore</a></p></section>
+
+<section class="s" id="s11"><div class="col right"><h1 class="t">THE RESULT</h1><h2 class="r">Зачем нужен Intel DSA</h2><ul class="sum"><li class="r">Драйверы связывают операционную систему и оборудование</li><li class="r">Обновления поддерживают совместимость и&nbsp;исправляют ошибки</li><li class="r">Intel DSA упрощает поиск обновлений для поддерживаемых устройств Intel</li><li class="r">Начинать лучше с официальных источников</li></ul></div></section>
+
+<section class="s" id="s12"><div class="end"><h1 class="t">UNDERSTAND<br>YOUR HARDWARE.</h1><p class="sub r">The right drivers keep your system connected.</p><p class="who r"><b>Ерешеев Алинур</b><i></i><span>ПИ-2-26</span></p></div></section>
+</main></div>
+<nav id="nav" aria-label="Слайды"><button id="prev" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div id="rail"><i id="car"></i></div><button id="next" aria-label="Следующий слайд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><output id="num"></output><button id="full" aria-label="Полный экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></nav>
+<div id="load"><div><p>HARDWARE LAB</p><span><i></i></span></div></div>
+<script src="assets/stills/lines.js"></script>
+<script src="js/hardware-lab.js"></script>
+</body>
+</html>
